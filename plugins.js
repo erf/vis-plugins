@@ -11,7 +11,7 @@ const plugins = [
 	},
 	{
 		"name": "vis-backup",
-		"repo": "https://github.com/hucal/vis-backup",
+		"repo": "https://github.com/roguh/vis-backup",
 		"file": "backup",
 		"desc": "make backups of current files before saving"
 	},
@@ -19,11 +19,6 @@ const plugins = [
 		"name": "vis-bpts",
 		"repo": "https://codeberg.org/shitpostalotl/vis-bpts",
 		"desc": "insert mode using bullet-points for personal note taking"
-	},
-	{
-		"name": "vis-bundle",
-		"repo": "https://repo.or.cz/vis-bundle.git",
-		"desc": "install (and periodically update) vis plugins from Git repos"
 	},
 	{
 		"name": "vis-build",
@@ -72,7 +67,7 @@ const plugins = [
 	},
 	{
 		"name": "vis-editorconfig",
-		"repo": "https://github.com/vktec/vis-editorconfig",
+		"repo": "https://github.com/seifferth/vis-editorconfig",
 		"desc": "automatically parse and apply `.editorconfig` files"
 	},
 	{
@@ -118,12 +113,6 @@ const plugins = [
 		"desc": "open files with fzf"
 	},
 	{
-		"name": "vis-go",
-		"repo": "https://gitlab.com/timoha/vis-go",
-		"file": "vis-go",
-		"desc": "[Go](https://golang.org) development plugin"
-	},
-	{
 		"name": "vis-goto-file",
 		"repo": "https://repo.or.cz/vis-goto-file.git",
 		"desc": "`gf` and `<C-w>f`, similar to vim's"
@@ -147,11 +136,6 @@ const plugins = [
 		"name": "vis-jump",
 		"repo": "https://codefloe.com/mcepl/vis-jump",
 		"desc": "`gx` jump to the external link (with custom processor, if required), like in the vim’s netrw."
-	},
-	{
-		"name": "vis-lockfiles",
-		"repo": "https://codeberg.org/muhq/vis-lockfiles",
-		"desc": "detect concurrent edits"
 	},
 	{
 		"name": "vis-lspc",
@@ -208,11 +192,6 @@ const plugins = [
 		"repo": "https://repo.or.cz/vis-quickfix.git",
 		"desc": "most of vim's QuickFix commands"
 	},
-    {
-		"name": "vis-restree",
-		"repo": "https://github.com/kamil-koziol/vis-restree",
-		"desc": "Plugin for the lightweight restree API client"
-    },
 	{
 		"name": "vis-shebang",
 		"repo": "https://github.com/e-zk/vis-shebang",
@@ -248,6 +227,7 @@ const plugins = [
 		"name": "vis-tables",
 		"repo": "ssh://anonymous@thyssentishman.com/ptt",
 		"home": "https://www.thyssentishman.com/git/ptt/log.html",
+		"file": "integrations/vis",
 		"desc": "an editor agnostic plain text table formatter with bindings for vis"
 	},
 	{
@@ -322,12 +302,6 @@ const plugins = [
 		"desc": "Korean IME for vis editor"
 	},
 	{
-		"name": "plugin_register",
-		"repo": "https://github.com/stalker57241/plugin_register",
-		"desc": "Plugin register util for better integration between plugins",
-		"home": "https://github.com/stalker57241/plugin_register/blob/general/API.md"
-	},
-	{
 		"name": "treeview",
 		"repo": "https://github.com/stalker57241/treeview",
 		"desc": "Tree view of files for vis editor",
@@ -344,7 +318,7 @@ const plugins = [
 		"name": "tabdisplay",
 		"repo": "https://github.com/stalker57241/tabdisplay",
 		"desc": "Frontend for tabview",
-		"home": "https://github.com/stalker57241/tabdisplay/blob/general/API.md",
+		"home": "https://github.com/stalker57241/tabdisplay/blob/main/API.md",
 		"tags": ["dep:tabview"]
 	},
 	{
@@ -361,11 +335,6 @@ const plugins = [
 		"name": "viscosity",
 		"repo": "https://codeberg.org/iambird/viscosity",
 		"desc": "An oil-style file tree for the martanne/vis editor"
-	},
-	{
-		"name": "vis-oil",
-		"repo": "https://github.com/newor0599/vis-oil",
-		"desc": "A file manager for vis text editor inspired by oil.nvim"
 	},
 	{
 		"name": "vis-prevfiles",
