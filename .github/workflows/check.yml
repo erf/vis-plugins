@@ -1,0 +1,32 @@
+# Checks the entries in plugins.js and themes.js with scripts/check.mjs:
+# on pull requests only the entries they add or change, weekly all of them,
+# since repos can disappear, move or change after they are added.
+name: Check entries
+
+on:
+  pull_request:
+    paths: [plugins.js, themes.js, scripts/check.mjs]
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # to compare with the base branch
+      - name: Check changed entries
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: node scripts/check.mjs --base "$BASE"
+      - name: Check all entries
+        if: github.event_name != 'pull_request'
+        run: node scripts/check.mjs

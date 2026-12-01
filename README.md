@@ -14,6 +14,8 @@ Please open a [pull request](https://docs.github.com/en/pull-requests/collaborat
 
 Add an entry to [plugins.js](plugins.js) or [themes.js](themes.js). The page sorts them by name, so they can go anywhere in the list.
 
+A check runs on the pull request: the repo must clone the way vis-plug clones it, the file to load must exist, and a theme's image must load. You can run it yourself with `node scripts/check.mjs <name>`.
+
 ```js
 // plugins.js
 {
