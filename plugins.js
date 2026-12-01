@@ -405,25 +405,5 @@ const plugins = [
 		"name": "vis-smartindent",
 		"repo": "https://github.com/w0x7y/vis-smartindent",
 		"desc": "smart indentation while typing: indents after a line that opens a block and dedents closing brackets and words like end"
-	},
-	{
-		"name": "vis-indent-guides",
-		"repo": "https://github.com/w0x7y/vis-indent-guides",
-		"desc": "a │ at each indent level, like indent-blankline.nvim. Needs vis with win:text_pos (see homepage)",
-		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis"
-	},
-	{
-		"name": "vis-cmp",
-		"repo": "https://github.com/w0x7y/vis-cmp",
-		"desc": "a completion menu like blink.cmp: language server, path and buffer completions fuzzy-matched as you type, with a docs panel. Needs vis with win:text_pos (see homepage)",
-		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis",
-		"tags": ["opt-dep:vis-lspc"]
-	},
-	{
-		"name": "vis-peek",
-		"repo": "https://github.com/w0x7y/vis-peek",
-		"desc": "K shows the definition under the cursor in a popup, or the hover docs when there's none. Needs vis with win:text_pos (see homepage)",
-		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis",
-		"tags": ["dep:vis-lspc"]
 	}
 ]
