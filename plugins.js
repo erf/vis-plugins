@@ -371,5 +371,59 @@ const plugins = [
 		"name": "vis-prevfiles",
 		"repo": "https://github.com/mapperr/vis-prevfiles",
 		"desc": "A vis plugin to go back to previous files: C-^ and more."
+	},
+	{
+		"name": "vis-ts-highlight",
+		"repo": "https://github.com/w0x7y/vis-ts-highlight",
+		"desc": "tree-sitter highlighting from compiled parsers and highlights.scm queries (Neovim's, if installed), falling back to the lpeg lexers. Run make in its folder once",
+		"tags": ["dep:tree-sitter"]
+	},
+	{
+		"name": "vis-semantic-tokens",
+		"repo": "https://github.com/w0x7y/vis-semantic-tokens",
+		"desc": "LSP semantic token highlighting over the lpeg lexers or vis-ts-highlight, hooking into vis-lspc without patching it",
+		"tags": ["dep:vis-lspc"]
+	},
+	{
+		"name": "vis-gitsigns",
+		"repo": "https://github.com/w0x7y/vis-gitsigns",
+		"desc": "git signs in the line numbers, updated as you type, and the cursor line's blame, like gitsigns.nvim. The sign bar and the blame need vis with win:text_pos (see homepage)",
+		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis",
+		"tags": ["dep:git"]
+	},
+	{
+		"name": "vis-cursorshape",
+		"repo": "https://github.com/w0x7y/vis-cursorshape",
+		"desc": "the terminal cursor's shape follows the mode, like Neovim: block, bar or underline. Needs vis newer than 0.9"
+	},
+	{
+		"name": "vis-diredit",
+		"repo": "https://github.com/w0x7y/vis-diredit",
+		"desc": "edit a folder like a buffer, like oil.nvim: rename, delete and add lines to change files, confirmed on :w"
+	},
+	{
+		"name": "vis-smartindent",
+		"repo": "https://github.com/w0x7y/vis-smartindent",
+		"desc": "smart indentation while typing: indents after a line that opens a block and dedents closing brackets and words like end"
+	},
+	{
+		"name": "vis-indent-guides",
+		"repo": "https://github.com/w0x7y/vis-indent-guides",
+		"desc": "a │ at each indent level, like indent-blankline.nvim. Needs vis with win:text_pos (see homepage)",
+		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis"
+	},
+	{
+		"name": "vis-cmp",
+		"repo": "https://github.com/w0x7y/vis-cmp",
+		"desc": "a completion menu like blink.cmp: language server, path and buffer completions fuzzy-matched as you type, with a docs panel. Needs vis with win:text_pos (see homepage)",
+		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis",
+		"tags": ["opt-dep:vis-lspc"]
+	},
+	{
+		"name": "vis-peek",
+		"repo": "https://github.com/w0x7y/vis-peek",
+		"desc": "K shows the definition under the cursor in a popup, or the hover docs when there's none. Needs vis with win:text_pos (see homepage)",
+		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis",
+		"tags": ["dep:vis-lspc"]
 	}
 ]
