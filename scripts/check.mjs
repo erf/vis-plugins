@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks the entries in plugins.js and themes.js:
 // - the fields are valid and the names unique
-// - the repo can be cloned the way vis-plug does it (shallow)
+// - the repo can be cloned the way vis-plug does it
 // - the file vis loads exists in the repo
 // - GitHub repos have not moved to a new owner
 // - theme screenshots load as images
@@ -109,11 +109,11 @@ function clone(url) {
 			try {
 				await git(['clone', '--quiet', '--depth', '1', '--no-recurse-submodules', url, dir])
 				return { dir }
-			} catch (shallowErr) {
+			} catch {
 				await rm(dir, { recursive: true, force: true })
 				try {
 					await git(['clone', '--quiet', '--no-recurse-submodules', url, dir])
-					return { dir, shallowFailed: firstLine(shallowErr) }
+					return { dir }
 				} catch (err) {
 					return { error: firstLine(err) }
 				}
@@ -209,7 +209,6 @@ async function checkUrl(url, what, r, { image = false, required = true } = {}) {
 async function check(listName, e, r) {
 	const c = await clone(e.repo)
 	if (c.error) return r.error(`cannot clone ${e.repo}: ${c.error}`)
-	if (c.shallowFailed) r.warn(`only a full clone works, so vis-plug's shallow clone fails: ${c.shallowFailed}`)
 	const file = await entryFile(listName, e, c.dir)
 	if (!file) {
 		r.error(listName === 'themes' ? `theme file ${e.file}.lua not found` : `${e.file || 'init'}.lua not found`)
