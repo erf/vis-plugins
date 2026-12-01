@@ -616,5 +616,45 @@ const themes = [
     "repo": "https://codeberg.org/theidioticdev/gruber-vis",
     "file": "gruber-vis",
     "image": "https://codeberg.org/theidioticdev/gruber-vis/src/branch/main/preview.png"
+  },
+  {
+    "name": "rime",
+    "repo": "https://github.com/w0x7y/rime",
+    "file": "vis/rime",
+    "image": "https://raw.githubusercontent.com/w0x7y/rime/main/vis/screenshots/rime.png",
+    "home": "https://github.com/w0x7y/rime/tree/main/vis",
+    "tags": ["dark"]
+  },
+  {
+    "name": "rime-glacier",
+    "repo": "https://github.com/w0x7y/rime",
+    "file": "vis/rime-glacier",
+    "image": "https://raw.githubusercontent.com/w0x7y/rime/main/vis/screenshots/rime-glacier.png",
+    "home": "https://github.com/w0x7y/rime/tree/main/vis",
+    "tags": ["dark"]
+  },
+  {
+    "name": "rime-aurora",
+    "repo": "https://github.com/w0x7y/rime",
+    "file": "vis/rime-aurora",
+    "image": "https://raw.githubusercontent.com/w0x7y/rime/main/vis/screenshots/rime-aurora.png",
+    "home": "https://github.com/w0x7y/rime/tree/main/vis",
+    "tags": ["dark"]
+  },
+  {
+    "name": "rime-abyss",
+    "repo": "https://github.com/w0x7y/rime",
+    "file": "vis/rime-abyss",
+    "image": "https://raw.githubusercontent.com/w0x7y/rime/main/vis/screenshots/rime-abyss.png",
+    "home": "https://github.com/w0x7y/rime/tree/main/vis",
+    "tags": ["dark"]
+  },
+  {
+    "name": "rime-frost",
+    "repo": "https://github.com/w0x7y/rime",
+    "file": "vis/rime-frost",
+    "image": "https://raw.githubusercontent.com/w0x7y/rime/main/vis/screenshots/rime-frost.png",
+    "home": "https://github.com/w0x7y/rime/tree/main/vis",
+    "tags": ["light"]
   }
 ]
