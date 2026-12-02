@@ -356,7 +356,7 @@ const plugins = [
 	{
 		"name": "vis-gitsigns",
 		"repo": "https://github.com/w0x7y/vis-gitsigns",
-		"desc": "git signs in the line numbers, updated as you type, and the cursor line's blame, like gitsigns.nvim. The sign bar and the blame need vis with win:text_pos (see homepage)",
+		"desc": "git signs in the line numbers, updated as you type, and the cursor line's blame, like gitsigns.nvim. The blame needs vis with win:text_pos (see homepage)",
 		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis",
 		"tags": ["dep:git"]
 	},
