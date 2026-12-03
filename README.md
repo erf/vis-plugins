@@ -19,8 +19,10 @@ Before adding an entry:
 - **Test it yourself**: install it with the copy button's config line and check
   that it works.
 - **Keep `desc` accurate**: say what it does and what it needs.
-- **Disclose AI use**: if AI tools wrote a significant part of the plugin, say so
-  in the PR description, including which tool and model you used.
+- **Disclose AI use**: if you used AI tools to write the plugin, especially coding
+  agents that write or change code for you, say so in the PR description, including
+  which tool and model, and confirm that you have read, understood and tested the
+  plugin yourself.
 
 Add an entry to [plugins.js](plugins.js) or [themes.js](themes.js). The page sorts them by name, so they can go anywhere in the list.
 
