@@ -16,6 +16,8 @@ Before adding an entry:
 
 - **It must work on stock vis**: the latest release or master. Plugins that need a
   patched vis are not listed.
+- **Let it mature first**: the repo must be at least a month old, to keep out spam
+  and give the plugin some real use and its first round of fixes before it's listed.
 - **Test it yourself**: install it with the copy button's config line and check
   that it works.
 - **Keep `desc` accurate**: say what it does and what it needs.
@@ -26,7 +28,7 @@ Before adding an entry:
 
 Add an entry to [plugins.js](plugins.js) or [themes.js](themes.js). The page sorts them by name, so they can go anywhere in the list.
 
-A check runs on the pull request: the repo must clone the way vis-plug clones it, the file to load must exist, and a theme's image must load. You can run it yourself with `node scripts/check.mjs <name>`.
+A check runs on the pull request: the repo must clone the way vis-plug clones it, the file to load must exist, a theme's image must load, and a new repo must be at least a month old. You can run it yourself with `node scripts/check.mjs <name>`.
 
 ```js
 // plugins.js

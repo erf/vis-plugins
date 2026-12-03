@@ -6,11 +6,13 @@
 // - GitHub repos have not moved to a new owner
 // - theme screenshots load as images
 // - code that may be worth a human look (warnings only)
+// - repos of new entries are at least minAgeDays old (only with --base)
 //
 // It clones the repos into a temporary folder but never runs their code.
 //
 // usage: node scripts/check.mjs [--base <git ref>] [name...]
-//   --base <ref>  only check entries added or changed since <ref>, e.g. for a PR
+//   --base <ref>  only check entries added or changed since <ref>, e.g. for a PR,
+//                 and check the age of repos not listed at <ref>
 //   name...       only check the entries with these names
 
 import { execFile } from 'node:child_process'
@@ -46,7 +48,13 @@ const suspicious = [
 	[/\b(bashrc|zshrc|crontab|authorized_keys)\b|\.profile\b/, 'touches shell startup files or cron'],
 	[/\bsudo\b/, 'uses sudo'],
 ]
-const codeFile = /\.(lua|sh|c|h|py|pl|awk)$|(^|\/)Makefile$/
+// new repos must be this old before they are listed, to keep out spam and
+// plugins that have not had any real use yet
+const minAgeDays = 30
+
+const githubRepo = /^https:\/\/github\.com\/([^/]+\/[^/]+?)(\.git)?\/?$/
+
+const codeFile =/\.(lua|sh|c|h|py|pl|awk)$|(^|\/)Makefile$/
 // tests are not loaded by vis
 const testFile = /(^|\/)(tests?|spec)\/|_test\.lua$|(^|\/)test\.lua$/
 
@@ -170,13 +178,50 @@ async function scan(dir, base, r) {
 
 // GitHub redirects a moved repo, but the old name can be taken over later
 async function checkMoved(url, r) {
-	const m = url.match(/^https:\/\/github\.com\/([^/]+\/[^/]+?)(\.git)?\/?$/)
+	const m = url.match(githubRepo)
 	if (!m) return
 	const res = await fetch(`https://github.com/${m[1]}`, { method: 'HEAD', redirect: 'manual' })
 	const to = res.headers.get('location')
 	if (res.status === 301 && to) {
 		const moved = to.replace(/^https:\/\/github\.com\//, '')
 		if (moved.toLowerCase() !== m[1].toLowerCase()) r.error(`repo moved to https://github.com/${moved}`)
+	}
+}
+
+// when a repo was created: GitHub knows, elsewhere use the first commit, whose
+// date can be backdated. Once per repo, since themes can share one
+const created = new Map()
+function repoCreated(url, dir) {
+	if (!created.has(url)) {
+		created.set(url, (async () => {
+			const m = url.match(githubRepo)
+			if (m) {
+				const headers = { accept: 'application/vnd.github+json' }
+				if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+				try {
+					const res = await fetch(`https://api.github.com/repos/${m[1]}`, { headers, signal: AbortSignal.timeout(30_000) })
+					if (res.ok) return new Date((await res.json()).created_at)
+				} catch {
+					// fall back to the first commit
+				}
+			}
+			// the clone is shallow; fails harmlessly if it is already complete
+			await git(['-C', dir, 'fetch', '--quiet', '--unshallow']).catch(() => {})
+			const { stdout } = await git(['-C', dir, 'log', '--reverse', '--format=%cI'])
+			const first = stdout.split('\n')[0]
+			return first ? new Date(first) : null
+		})().catch(() => null))
+	}
+	return created.get(url)
+}
+
+async function checkAge(url, dir, r) {
+	const date = await repoCreated(url, dir)
+	if (!date || isNaN(date)) return r.warn('could not tell how old the repo is')
+	const days = Math.floor((Date.now() - date) / 86_400_000)
+	if (days < minAgeDays) {
+		r.error(`repo was created ${date.toISOString().slice(0, 10)}, ${days} days ago; ` +
+			`new entries must be at least ${minAgeDays} days old`)
 	}
 }
 
@@ -206,9 +251,10 @@ async function checkUrl(url, what, r, { image = false, required = true } = {}) {
 	}
 }
 
-async function check(listName, e, r) {
+async function check(listName, e, r, isNew) {
 	const c = await clone(e.repo)
 	if (c.error) return r.error(`cannot clone ${e.repo}: ${c.error}`)
+	if (isNew) await checkAge(e.repo, c.dir, r)
 	const file = await entryFile(listName, e, c.dir)
 	if (!file) {
 		r.error(listName === 'themes' ? `theme file ${e.file}.lua not found` : `${e.file || 'init'}.lua not found`)
@@ -257,6 +303,8 @@ async function main() {
 		})
 
 		let selected = entries
+		// repos at base, to tell new entries from changed ones
+		let oldRepos = null
 		if (base) {
 			let old = []
 			try {
@@ -266,18 +314,20 @@ async function main() {
 			}
 			const before = new Set(old.map((e) => JSON.stringify(e)))
 			selected = entries.filter((e) => !before.has(JSON.stringify(e)))
+			oldRepos = new Set(old.map((e) => e.repo))
 		}
 		if (names.length) selected = selected.filter((e) => names.includes(e.name))
 		for (const e of selected) {
-			todo.push({ listName, e, r: validation[entries.indexOf(e)] })
+			const isNew = oldRepos !== null && !oldRepos.has(e.repo)
+			todo.push({ listName, e, r: validation[entries.indexOf(e)], isNew })
 		}
 	}
 
 	workdir = await mkdtemp(join(tmpdir(), 'vis-plugins-check-'))
 	try {
-		await pool(todo, 8, async ({ listName, e, r }) => {
+		await pool(todo, 8, async ({ listName, e, r, isNew }) => {
 			try {
-				await check(listName, e, r)
+				await check(listName, e, r, isNew)
 			} catch (err) {
 				r.error(`check failed: ${err.message}`)
 			}

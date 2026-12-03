@@ -26,6 +26,7 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           BASE: origin/${{ github.base_ref }}
+          GITHUB_TOKEN: ${{ github.token }} # for the repo age, past the anonymous API limit
         run: node scripts/check.mjs --base "$BASE"
       - name: Check all entries
         if: github.event_name != 'pull_request'
