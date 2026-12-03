@@ -374,5 +374,30 @@ const plugins = [
 		"name": "vis-smartindent",
 		"repo": "https://github.com/w0x7y/vis-smartindent",
 		"desc": "smart indentation while typing: indents after a line that opens a block and dedents closing brackets and words like end"
+	},
+	{
+		"name": "vis-statusbar",
+		"repo": "https://github.com/w0x7y/vis-statusbar",
+		"desc": "hide, blank, or restyle inactive splits' status bars as focus moves"
+	},
+	{
+		"name": "vis-indent-guides",
+		"repo": "https://github.com/w0x7y/vis-indent-guides",
+		"desc": "indent guides at each indent level, like indent-blankline.nvim: shades cells on stock vis (configurable background and opacity) or draws │ glyphs with win:text_pos (see homepage)",
+		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis"
+	},
+	{
+		"name": "vis-cmp",
+		"repo": "https://github.com/w0x7y/vis-cmp",
+		"desc": "completion from LSP servers, file paths and buffer words: <C-space> opens a theme-colored fzf picker (or vis-menu) on stock vis, or an as-you-type dropdown and docs panel with win:text_pos (see homepage)",
+		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis",
+		"tags": ["opt-dep:fzf", "opt-dep:vis-lspc"]
+	},
+	{
+		"name": "vis-peek",
+		"repo": "https://github.com/w0x7y/vis-peek",
+		"desc": "K previews the definition under the cursor (or hover docs) in a syntax-highlighted split on stock vis, or a floating popup with win:text_pos (see homepage)",
+		"home": "https://github.com/w0x7y/vis-plugins-w0x7y#patched-vis",
+		"tags": ["dep:vis-lspc"]
 	}
 ]
